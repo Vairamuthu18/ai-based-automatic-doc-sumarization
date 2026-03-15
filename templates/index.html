@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Document Summarizer — Smart Summaries for Legal & Academic Documents</title>
+    <meta name="description" content="AI-powered document summarizer for legal, academic, and research documents. Upload PDFs or paste text to get structured summaries instantly.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <!-- ─── Animated Background ─── -->
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- ─── Header ─── -->
+    <header id="main-header">
+        <div class="header-inner">
+            <div class="logo">
+                <span class="logo-icon">📄</span>
+                <h1>DocSummarizer<span class="logo-ai">AI</span></h1>
+            </div>
+            <p class="tagline">Intelligent summaries for legal &amp; academic documents</p>
+        </div>
+    </header>
+
+    <!-- ─── Main Content ─── -->
+    <main id="app-main">
+
+        <!-- ─── Input Section ─── -->
+        <section class="card input-card" id="input-section">
+            <h2 class="card-title">
+                <span class="card-icon">📥</span> Upload Your Document
+            </h2>
+
+            <!-- Tab toggle -->
+            <div class="tab-bar" id="input-tabs">
+                <button class="tab active" data-tab="text" id="tab-text">Paste Text</button>
+                <button class="tab" data-tab="file" id="tab-file">Upload PDF</button>
+            </div>
+
+            <!-- Text input -->
+            <div class="tab-panel active" id="panel-text">
+                <textarea id="doc-text" placeholder="Paste your document text here..." rows="10"></textarea>
+            </div>
+
+            <!-- File upload -->
+            <div class="tab-panel" id="panel-file">
+                <div class="dropzone" id="dropzone">
+                    <div class="dropzone-content">
+                        <span class="dropzone-icon">☁️</span>
+                        <p>Drag &amp; drop a PDF here, or <span class="browse-link">browse</span></p>
+                        <p class="dropzone-hint">Supports .pdf files up to 20MB</p>
+                    </div>
+                    <input type="file" id="file-input" accept=".pdf" hidden>
+                </div>
+                <div class="file-info" id="file-info" style="display:none;">
+                    <span class="file-name" id="file-name"></span>
+                    <button class="btn-remove" id="file-remove" title="Remove file">✕</button>
+                </div>
+            </div>
+
+            <!-- Metadata (optional) -->
+            <details class="meta-details">
+                <summary>Optional Metadata</summary>
+                <div class="meta-fields">
+                    <div class="field">
+                        <label for="doc-title">Document Title</label>
+                        <input type="text" id="doc-title" placeholder="e.g. Smith v. Jones (2024)">
+                    </div>
+                    <div class="field">
+                        <label for="doc-author">Author(s)</label>
+                        <input type="text" id="doc-author" placeholder="e.g. Dr. Jane Doe">
+                    </div>
+                    <div class="field">
+                        <label for="doc-date">Publication Date</label>
+                        <input type="text" id="doc-date" placeholder="e.g. January 2024">
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <!-- ─── Options Section ─── -->
+        <section class="card options-card" id="options-section">
+            <h2 class="card-title">
+                <span class="card-icon">⚙️</span> Summarization Options
+            </h2>
+
+            <div class="options-grid">
+                <!-- Document Type -->
+                <div class="option-group">
+                    <label for="doc-type">Document Type</label>
+                    <select id="doc-type">
+                        <option value="Academic">Academic</option>
+                        <option value="Legal">Legal</option>
+                        <option value="Research Paper">Research Paper</option>
+                        <option value="Court Judgment">Court Judgment</option>
+                        <option value="Policy">Policy</option>
+                    </select>
+                </div>
+
+                <!-- Summary Length -->
+                <div class="option-group">
+                    <label>Summary Length</label>
+                    <div class="toggle-group" id="length-toggle">
+                        <button class="toggle-btn" data-value="short">Short</button>
+                        <button class="toggle-btn" data-value="medium">Medium</button>
+                        <button class="toggle-btn active" data-value="detailed">Detailed</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Optional Extractors -->
+            <div class="extractors">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="opt-case-law">
+                    <span class="checkmark"></span>
+                    Case Law Extraction
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="opt-research">
+                    <span class="checkmark"></span>
+                    Research Paper Extraction
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="opt-bullet">
+                    <span class="checkmark"></span>
+                    Bullet Abstract
+                </label>
+            </div>
+
+            <!-- Submit -->
+            <button class="btn-primary" id="btn-summarize">
+                <span class="btn-text">Summarize Document</span>
+                <span class="btn-loader" style="display:none;"></span>
+            </button>
+        </section>
+
+        <!-- ─── Error Display ─── -->
+        <div class="error-bar" id="error-bar" style="display:none;">
+            <span id="error-msg"></span>
+            <button class="btn-dismiss" id="error-dismiss">✕</button>
+        </div>
+
+        <!-- ─── Results Section ─── -->
+        <section class="card results-card" id="results-section" style="display:none;">
+            <div class="results-header">
+                <h2 class="card-title">
+                    <span class="card-icon">✨</span> Summary Results
+                </h2>
+                <button class="btn-copy" id="btn-copy" title="Copy summary">📋 Copy</button>
+            </div>
+            <div id="results-body"></div>
+        </section>
+
+    </main>
+
+    <!-- ─── Footer ─── -->
+    <footer id="main-footer">
+        <p>Powered by <strong>GPT-4o</strong> &middot; Built with FastAPI &middot; &copy; 2026 DocSummarizerAI</p>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
